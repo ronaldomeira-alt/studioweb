@@ -2,8 +2,8 @@
 
 @layer base {
   :root {
-    --background: #fafafb;
-    --foreground: #09090b;
+    --background: #05070b;
+    --foreground: #f4f4f5;
   }
 
   * {
@@ -11,66 +11,75 @@
   }
 
   body {
-    background-color: #fafafb;
-    color: #09090b;
+    background-color: #05070b;
+    color: #f4f4f5;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
 
-  /* Smooth luxury scrollbar */
+  /* Ultra sleek scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #fafafb;
+    background: #05070b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #d4d4d8;
+    background: #27272a;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #a1a1aa;
+    background: #3f3f46;
   }
 }
 
-/* Subtle float animation */
-@keyframes softFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+/* Apple-style subtle grid texture ("malhado") */
+.apple-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-.animate-soft-float {
-  animation: softFloat 6s ease-in-out infinite;
-}
-
-/* Clean cards with a velvety feel */
-.clean-card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.clean-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
-  border-color: rgba(0, 0, 0, 0.12);
-}
-
-/* Glass navigation */
-.glass-nav-clean {
-  background: rgba(250, 250, 251, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-/* Dot pattern background */
-.dot-grid {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+.apple-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* Deep Emerald & Deep Blue volumetric ambient glows */
+.glow-deep-emerald {
+  background: radial-gradient(circle, rgba(6, 78, 59, 0.25) 0%, rgba(6, 78, 59, 0) 70%);
+}
+
+.glow-deep-blue {
+  background: radial-gradient(circle, rgba(12, 30, 61, 0.35) 0%, rgba(12, 30, 61, 0) 70%);
+}
+
+/* Bento card precision style */
+.bento-card {
+  background: rgba(12, 16, 26, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover {
+  background: rgba(16, 22, 36, 0.85);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+}
+
+/* Smooth gradient typography */
+.text-apple-title {
+  background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-emerald-glow {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

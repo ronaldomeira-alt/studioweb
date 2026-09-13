@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ContactInfo } from "@/lib/types";
-import { Phone, Mail, MapPin, Lock, Heart } from "lucide-react";
+import { Phone, Mail, MapPin, Lock } from "lucide-react";
 
 interface FooterProps {
   contact: ContactInfo;
@@ -9,53 +9,52 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ contact }) => {
   return (
-    <footer className="bg-zinc-50 border-t border-zinc-200/80 text-zinc-600 py-14 text-sm">
+    <footer className="bg-[#05070B] border-t border-white/[0.06] text-zinc-400 py-16 text-xs apple-grid">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Col 1 */}
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-white font-bold text-xs">
                 SW
               </div>
-              <span className="text-lg font-bold text-zinc-900">
-                Studio<span className="text-blue-600">Web</span>
+              <span className="text-sm font-semibold text-white tracking-tight">
+                Studio<span className="text-zinc-400">Web</span>
               </span>
             </div>
-            <p className="text-xs text-zinc-500 leading-relaxed">
-              Criação de sites profissionais com carinho, visual moderno e autonomia
-              total para você mesmo editar fotos e textos.
+            <p className="text-zinc-500 leading-relaxed text-[11px]">
+              Design de alta precisão, carregamento sub-segundo e autonomia total para empresas que exigem excelência.
             </p>
           </div>
 
           {/* Col 2 */}
-          <div className="space-y-2.5 text-xs">
-            <span className="font-bold text-zinc-900 uppercase tracking-wider block mb-2">
+          <div className="space-y-2">
+            <span className="font-semibold text-white uppercase tracking-wider text-[10px] block mb-2">
               Navegação
             </span>
-            <ul className="space-y-2">
+            <ul className="space-y-1.5 text-zinc-400">
               <li>
-                <a href="#modelos" className="hover:text-blue-600 transition-colors">
+                <a href="#modelos" className="hover:text-white transition-colors">
                   Modelos & Preços
                 </a>
               </li>
               <li>
-                <a href="#como-funciona" className="hover:text-blue-600 transition-colors">
-                  Como Funciona
+                <a href="#diferenciais" className="hover:text-white transition-colors">
+                  Diferenciais
                 </a>
               </li>
               <li>
-                <a href="#painel" className="hover:text-blue-600 transition-colors">
-                  Seu Painel
+                <a href="#painel" className="hover:text-white transition-colors">
+                  Painel Administrativo
                 </a>
               </li>
               <li>
-                <a href="#depoimentos" className="hover:text-blue-600 transition-colors">
-                  Depoimentos
+                <a href="#cases" className="hover:text-white transition-colors">
+                  Projetos
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-blue-600 transition-colors">
+                <a href="#faq" className="hover:text-white transition-colors">
                   Dúvidas Frequentes
                 </a>
               </li>
@@ -63,19 +62,17 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
           </div>
 
           {/* Col 3 */}
-          <div className="space-y-2.5 text-xs">
-            <span className="font-bold text-zinc-900 uppercase tracking-wider block mb-2">
-              Contato Direto
+          <div className="space-y-2">
+            <span className="font-semibold text-white uppercase tracking-wider text-[10px] block mb-2">
+              Atendimento
             </span>
-            <ul className="space-y-2">
+            <ul className="space-y-2 text-zinc-400">
               <li className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-emerald-600" />
-                <span className="font-semibold text-zinc-800">
-                  {contact.whatsappDisplay}
-                </span>
+                <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-zinc-300 font-mono">{contact.whatsappDisplay}</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-blue-600" />
+                <Mail className="w-3.5 h-3.5 text-zinc-400" />
                 <span>{contact.email}</span>
               </li>
               <li className="flex items-start gap-2">
@@ -87,29 +84,33 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
 
           {/* Col 4 */}
           <div className="space-y-3">
-            <span className="font-bold text-zinc-900 uppercase tracking-wider block text-xs">
-              Área do Cliente
+            <span className="font-semibold text-white uppercase tracking-wider text-[10px] block">
+              Área do Proprietário
             </span>
-            <p className="text-xs text-zinc-500">
-              Já é nosso cliente? Acesse o painel para atualizar suas fotos e frases.
+            <p className="text-zinc-500 text-[11px]">
+              Acesse seu painel exclusivo para gerenciar textos, fotos e telefones.
             </p>
             <Link
               href="/admin/login"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 hover:text-blue-600 hover:border-blue-300 transition-all shadow-xs"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 text-zinc-300 text-xs transition-colors"
             >
-              <Lock className="w-3.5 h-3.5 text-blue-600" />
+              <Lock className="w-3.5 h-3.5 text-emerald-400" />
               <span>Acessar Painel (/admin)</span>
             </Link>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-3">
+        {/* Bottom */}
+        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-zinc-500 text-[11px] gap-3">
           <div>
             &copy; {new Date().getFullYear()} StudioWeb. Todos os direitos reservados.
           </div>
-          <div className="flex items-center gap-2 text-zinc-400">
-            <span>Desenvolvido com carinho para você</span>
+          <div className="flex items-center gap-4 text-zinc-500 font-mono">
+            <span>Next.js 16</span>
+            <span>•</span>
+            <Link href="/admin/login" className="hover:text-white transition-colors">
+              /admin
+            </Link>
           </div>
         </div>
       </div>

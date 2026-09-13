@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaqItem } from "@/lib/types";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 interface FaqSectionProps {
   faqs: FaqItem[];
@@ -17,18 +17,18 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
   };
 
   return (
-    <section id="faq" className="py-20 md:py-28 bg-white border-t border-zinc-200/80">
+    <section id="faq" className="py-24 md:py-32 bg-[#05070B] border-t border-white/[0.06] apple-grid relative">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="text-center space-y-3 mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-            Tire Suas Dúvidas
+        <div className="text-center space-y-2.5 mb-14">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 bg-white/[0.03] border border-white/10 px-3 py-1 rounded-full">
+            Dúvidas Frequentes
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-zinc-900 tracking-tight">
-            Perguntas mais comuns
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Perguntas e Respostas
           </h2>
-          <p className="text-sm sm:text-base text-zinc-600">
-            Tudo o que você precisa saber antes de iniciarmos seu projeto.
+          <p className="text-xs sm:text-sm text-zinc-400">
+            Transparência antes de darmos início ao seu projeto.
           </p>
         </div>
 
@@ -39,19 +39,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
             return (
               <div
                 key={faq.id || index}
-                className="rounded-2xl bg-zinc-50/70 border border-zinc-200/80 overflow-hidden transition-colors hover:border-zinc-300"
+                className="rounded-2xl bento-card overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => toggle(index)}
                   className="w-full px-6 py-4.5 flex items-center justify-between text-left gap-4 transition-colors"
                 >
-                  <span className="text-sm sm:text-base font-bold text-zinc-900">
+                  <span className="text-sm font-semibold text-white">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-zinc-500 shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-blue-600" : ""
+                    className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-300 ${
+                      isOpen ? "rotate-180 text-emerald-400" : ""
                     }`}
                   />
                 </button>
@@ -62,10 +62,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5 pt-1 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100">
+                      <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5">
                         {faq.answer}
                       </div>
                     </motion.div>

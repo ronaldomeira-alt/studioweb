@@ -18,41 +18,41 @@ export default async function HomePage() {
   const content = await getSiteContent();
 
   return (
-    <main className="min-h-screen bg-[#FAFAFB] text-zinc-900 flex flex-col selection:bg-blue-100 selection:text-blue-900">
-      {/* Fixed Clean Navigation */}
+    <main className="min-h-screen bg-[#05070B] text-zinc-100 flex flex-col selection:bg-emerald-500/20 selection:text-emerald-300">
+      {/* Navigation */}
       <Navbar contact={content.contact} />
 
-      {/* Hero Section: Clean, Minimalist & Welcoming */}
+      {/* Hero with Scroll-Driven Motion */}
       <Hero hero={content.hero} contact={content.contact} />
 
-      {/* Metrics Bar with Animated Counters */}
+      {/* Sleek Animated Metrics */}
       <MetricsBar metrics={content.metrics} />
 
-      {/* 3 Clear & Transparent Service Models */}
+      {/* 3 Bento Service Cards */}
       <ServicesSection services={content.services} contact={content.contact} />
 
-      {/* Why Choose StudioWeb: Peace of Mind & Simplicity */}
+      {/* Bento Engineering Differences */}
       <TechnicalComparison features={content.technicalFeatures} />
 
-      {/* Interactive Admin Demo: Easy as WhatsApp */}
+      {/* Interactive Admin Demo */}
       <AdminDemoSection demo={content.adminDemo} contact={content.contact} />
 
-      {/* Clean Portfolio Cases */}
+      {/* Selected Cases */}
       <PortfolioCases cases={content.cases} />
 
-      {/* Client Testimonials */}
+      {/* Testimonials */}
       <TestimonialsSection testimonials={content.testimonials} />
 
-      {/* Clear & Reassuring FAQ */}
+      {/* FAQ */}
       <FaqSection faqs={content.faqs} />
 
-      {/* Warm Final Call-to-Action */}
+      {/* Final Call */}
       <CtaFinalSection contact={content.contact} />
 
-      {/* Clean Footer */}
+      {/* Footer */}
       <Footer contact={content.contact} />
 
-      {/* Floating WhatsApp Button */}
+      {/* Floating WhatsApp */}
       <FloatingWhatsApp contact={content.contact} />
     </main>
   );

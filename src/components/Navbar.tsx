@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ContactInfo } from "@/lib/types";
-import { ArrowRight, Menu, X, MessageCircle, Heart } from "lucide-react";
+import { ArrowRight, Menu, X, MessageCircle } from "lucide-react";
 
 interface NavbarProps {
   contact: ContactInfo;
@@ -11,7 +11,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ contact }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,122 +27,88 @@ export const Navbar: React.FC<NavbarProps> = ({ contact }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-white/85 backdrop-blur-xl border-b border-zinc-200/70 shadow-sm py-3.5"
+          ? "bg-[#05070B]/80 backdrop-blur-2xl border-b border-white/[0.06] py-3.5"
           : "bg-transparent py-5"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-white font-bold text-xs group-hover:border-emerald-500/50 transition-colors">
             SW
           </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-bold tracking-tight text-zinc-900">
-              Studio<span className="text-blue-600">Web</span>
-            </span>
-            <span className="text-[10px] text-zinc-600 -mt-1 font-medium">
-              Sites para Empresas
-            </span>
-          </div>
+          <span className="text-sm font-semibold tracking-tight text-white">
+            Studio<span className="text-zinc-400">Web</span>
+          </span>
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
-          <a
-            href="#modelos"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Modelos & Preços
+        <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-zinc-400">
+          <a href="#modelos" className="hover:text-white transition-colors duration-200">
+            Modelos
           </a>
-          <a
-            href="#como-funciona"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Como Funciona
+          <a href="#diferenciais" className="hover:text-white transition-colors duration-200">
+            Diferenciais
           </a>
-          <a
-            href="#painel"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Seu Painel
+          <a href="#painel" className="hover:text-white transition-colors duration-200">
+            Painel
           </a>
-          <a
-            href="#depoimentos"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Clientes Satisfeitos
+          <a href="#cases" className="hover:text-white transition-colors duration-200">
+            Projetos
           </a>
-          <a
-            href="#faq"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Dúvidas
+          <a href="#depoimentos" className="hover:text-white transition-colors duration-200">
+            Clientes
+          </a>
+          <a href="#faq" className="hover:text-white transition-colors duration-200">
+            FAQ
           </a>
         </nav>
 
-        {/* CTA Button */}
+        {/* WhatsApp Button */}
         <div className="hidden sm:flex items-center gap-3">
           <a
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/15 hover:shadow-emerald-600/25 transition-all duration-300 transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-white bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-500/30 transition-all duration-300 shadow-sm"
           >
-            <MessageCircle className="w-4 h-4 fill-white/20" />
-            <span>Chamar no WhatsApp</span>
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Iniciar no WhatsApp</span>
           </a>
         </div>
 
-        {/* Mobile menu trigger */}
+        {/* Mobile menu button */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-xl text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 transition-colors"
-          aria-label="Abrir Menu"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden p-2 text-zinc-400 hover:text-white"
+          aria-label="Menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-zinc-200 px-4 pt-3 pb-6 space-y-3 shadow-lg">
-          <nav className="flex flex-col space-y-2 text-sm font-medium text-zinc-700">
-            <a
-              href="#modelos"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg hover:bg-zinc-50"
-            >
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden bg-[#070A10]/95 backdrop-blur-2xl border-b border-white/10 px-4 py-5 space-y-3">
+          <nav className="flex flex-col space-y-2 text-sm font-medium text-zinc-300">
+            <a href="#modelos" onClick={() => setMobileOpen(false)} className="py-2">
               Modelos & Preços
             </a>
-            <a
-              href="#como-funciona"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg hover:bg-zinc-50"
-            >
-              Como Funciona
+            <a href="#diferenciais" onClick={() => setMobileOpen(false)} className="py-2">
+              Diferenciais
             </a>
-            <a
-              href="#painel"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg hover:bg-zinc-50"
-            >
-              Demonstração do Painel
+            <a href="#painel" onClick={() => setMobileOpen(false)} className="py-2">
+              Painel
             </a>
-            <a
-              href="#depoimentos"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg hover:bg-zinc-50"
-            >
-              Depoimentos de Clientes
+            <a href="#cases" onClick={() => setMobileOpen(false)} className="py-2">
+              Projetos
             </a>
-            <a
-              href="#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg hover:bg-zinc-50"
-            >
+            <a href="#depoimentos" onClick={() => setMobileOpen(false)} className="py-2">
+              Clientes
+            </a>
+            <a href="#faq" onClick={() => setMobileOpen(false)} className="py-2">
               Perguntas Frequentes
             </a>
           </nav>
@@ -151,10 +117,10 @@ export const Navbar: React.FC<NavbarProps> = ({ contact }) => {
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white bg-emerald-600 shadow-md"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold text-white bg-emerald-600"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Chamar no WhatsApp</span>
+              <span>Falar no WhatsApp</span>
             </a>
           </div>
         </div>

@@ -13,22 +13,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StudioWeb | Criação de Sites Simples, Lindos e com Suporte Humano",
+  title: "StudioWeb — O site que define a sua marca",
   description:
-    "Criamos seu site profissional com visual moderno, rápido e fácil de atualizar. Sem complicações e com atendimento direto no WhatsApp.",
+    "Design de alta precisão, fluidez extrema e autonomia total. Criamos a presença digital de empresas que exigem excelência.",
   keywords: [
     "criação de sites",
-    "fazer site profissional",
+    "studioweb",
+    "sites de alta performance",
     "landing page",
     "site institucional",
-    "studioweb",
-    "site para empresas",
   ],
   authors: [{ name: "StudioWeb" }],
   openGraph: {
-    title: "StudioWeb | Criação de Sites Simples, Lindos e com Suporte Humano",
+    title: "StudioWeb — O site que define a sua marca",
     description:
-      "O site que você sempre quis para a sua empresa. Rápido, elegante e você mesmo mexe quando quiser.",
+      "Design de precisão, carregamento instantâneo e autonomia total para você mesmo gerenciar sua empresa.",
     type: "website",
     locale: "pt_BR",
   },
@@ -42,9 +41,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAFAFB] text-zinc-900 selection:bg-blue-100 selection:text-blue-900">
+      <body className="min-h-full flex flex-col bg-[#05070B] text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-300">
         {children}
       </body>
     </html>
