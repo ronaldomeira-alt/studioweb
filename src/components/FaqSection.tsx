@@ -17,11 +17,11 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
   };
 
   return (
-    <section id="faq" className="py-24 md:py-32 bg-[#05070B] border-t border-white/[0.06] apple-grid relative">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+    <section id="faq" className="py-24 md:py-32 bg-[#04060A] border-t border-white/[0.08] apple-grid relative">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <div className="text-center space-y-2.5 mb-14">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 bg-white/[0.03] border border-white/10 px-3 py-1 rounded-full">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-300 bg-white/[0.05] border border-white/10 px-3.5 py-1 rounded-full">
             Dúvidas Frequentes
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -39,7 +39,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
             return (
               <div
                 key={faq.id || index}
-                className="rounded-2xl bento-card overflow-hidden transition-colors"
+                className="rounded-2xl glass-apple overflow-hidden transition-colors"
               >
                 <button
                   type="button"
@@ -65,7 +65,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5">
+                      <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-white/10">
                         {faq.answer}
                       </div>
                     </motion.div>

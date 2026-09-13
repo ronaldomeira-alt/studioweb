@@ -11,11 +11,11 @@ interface PortfolioCasesProps {
 
 export const PortfolioCases: React.FC<PortfolioCasesProps> = ({ cases }) => {
   return (
-    <section id="cases" className="py-24 md:py-32 bg-[#05070B] border-t border-white/[0.06] apple-grid relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="cases" className="py-24 md:py-32 bg-[#04060A] border-t border-white/[0.08] apple-grid relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <div className="text-center max-w-xl mx-auto space-y-2.5 mb-16">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 bg-white/[0.03] border border-white/10 px-3 py-1 rounded-full">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-300 bg-white/[0.05] border border-white/10 px-3.5 py-1 rounded-full">
             Projetos Selecionados
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -35,7 +35,7 @@ export const PortfolioCases: React.FC<PortfolioCasesProps> = ({ cases }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-3xl bento-card overflow-hidden group flex flex-col justify-between"
+              className="rounded-3xl glass-apple overflow-hidden group flex flex-col justify-between"
             >
               <div>
                 <div className="relative w-full h-52 overflow-hidden bg-zinc-900">
@@ -45,30 +45,30 @@ export const PortfolioCases: React.FC<PortfolioCasesProps> = ({ cases }) => {
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C101A] via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C121E] via-transparent to-transparent"></div>
                   <div className="absolute top-3 right-3">
-                    <span className="text-[10px] font-mono font-medium text-white bg-black/70 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-md">
+                    <span className="text-[10px] font-mono font-medium text-white bg-black/75 px-2.5 py-1 rounded-full border border-white/15 backdrop-blur-md">
                       {item.category}
                     </span>
                   </div>
                 </div>
 
                 <div className="p-6 space-y-2">
-                  <h3 className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">
+                  <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-emerald-400 font-mono">
                     {item.result}
                   </p>
-                  <p className="text-xs text-zinc-400 leading-relaxed pt-1">
+                  <p className="text-xs text-zinc-300 leading-relaxed pt-1">
                     {item.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
+              <div className="px-6 pb-6 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400 font-mono">
                 <span>Next.js • Tailwind</span>
-                <span className="text-emerald-400">0.5s TTFB</span>
+                <span className="text-emerald-400 font-semibold">0.5s TTFB</span>
               </div>
             </motion.div>
           ))}
