@@ -1,35 +1,107 @@
+"use client";
+
 import React from "react";
 import { MetricItem } from "@/lib/types";
-import { DynamicIcon } from "./DynamicIcon";
+import { AnimatedCounter } from "./AnimatedCounter";
+import { Smile, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface MetricsBarProps {
   metrics: MetricItem[];
 }
 
-export const MetricsBar: React.FC<MetricsBarProps> = ({ metrics }) => {
+export const MetricsBar: React.FC<MetricsBarProps> = () => {
   return (
-    <section className="py-12 border-y border-white/5 bg-[#0A0D16]/60 backdrop-blur-xl relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-12 border-y border-zinc-200/80 bg-white">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {metrics.map((item) => (
-            <div
-              key={item.id}
-              className="relative p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all duration-300 group"
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                  <DynamicIcon name={item.iconName} className="w-4 h-4" />
-                </div>
-                <span className="text-2xl sm:text-3xl font-black tracking-tight text-white group-hover:text-cyan-300 transition-colors">
-                  {item.value}
-                </span>
-              </div>
-              <div className="text-sm font-semibold text-zinc-200">{item.label}</div>
-              <div className="text-xs text-zinc-400 mt-0.5 leading-snug">
-                {item.sublabel}
-              </div>
+          {/* Metric 1 */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center p-4 rounded-2xl bg-zinc-50/80 border border-zinc-100"
+          >
+            <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-2">
+              <Smile className="w-5 h-5" />
             </div>
-          ))}
+            <div className="text-3xl font-black text-zinc-900 tracking-tight">
+              +<AnimatedCounter end={140} duration={1500} />
+            </div>
+            <div className="text-xs font-bold text-zinc-800 mt-1">
+              Empresas Atendidas
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-0.5">
+              Clientes satisfeitos em todo o Brasil
+            </div>
+          </motion.div>
+
+          {/* Metric 2 */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-center p-4 rounded-2xl bg-zinc-50/80 border border-zinc-100"
+          >
+            <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div className="text-3xl font-black text-zinc-900 tracking-tight">
+              <AnimatedCounter end={5} duration={1200} /> Dias
+            </div>
+            <div className="text-xs font-bold text-zinc-800 mt-1">
+              Prazo Médio
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-0.5">
+              Entrega ágil para você começar logo
+            </div>
+          </motion.div>
+
+          {/* Metric 3 */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-center p-4 rounded-2xl bg-zinc-50/80 border border-zinc-100"
+          >
+            <div className="w-9 h-9 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-2">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <div className="text-3xl font-black text-zinc-900 tracking-tight">
+              <AnimatedCounter end={100} duration={1800} suffix="%" />
+            </div>
+            <div className="text-xs font-bold text-zinc-800 mt-1">
+              Autonomia Total
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-0.5">
+              Você mesmo edita textos e fotos
+            </div>
+          </motion.div>
+
+          {/* Metric 4 */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-center p-4 rounded-2xl bg-zinc-50/80 border border-zinc-100"
+          >
+            <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-2">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <div className="text-3xl font-black text-zinc-900 tracking-tight">
+              R$ 0
+            </div>
+            <div className="text-xs font-bold text-zinc-800 mt-1">
+              Mensalidade de Plataforma
+            </div>
+            <div className="text-[11px] text-zinc-500 mt-0.5">
+              Sem cobranças misteriosas
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -2,8 +2,8 @@
 
 @layer base {
   :root {
-    --background: #06080e;
-    --foreground: #f8fafc;
+    --background: #fafafb;
+    --foreground: #09090b;
   }
 
   * {
@@ -11,133 +11,66 @@
   }
 
   body {
-    background-color: #06080e;
-    color: #f8fafc;
+    background-color: #fafafb;
+    color: #09090b;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
 
-  /* Custom luxury scrollbar */
+  /* Smooth luxury scrollbar */
   ::-webkit-scrollbar {
-    width: 7px;
+    width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #06080e;
+    background: #fafafb;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #0284c7 0%, #6366f1 100%);
+    background: #d4d4d8;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #38bdf8 0%, #818cf8 100%);
+    background: #a1a1aa;
   }
 }
 
-/* Luxury visual effects and animations */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes aurora {
-  0%, 100% {
-    transform: translateY(0) scale(1) rotate(0deg);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(-20px) scale(1.1) rotate(6deg);
-    opacity: 0.8;
-  }
-}
-
-@keyframes gentleFloat {
+/* Subtle float animation */
+@keyframes softFloat {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 25px rgba(34, 211, 238, 0.25), 0 0 50px rgba(99, 102, 241, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 45px rgba(34, 211, 238, 0.5), 0 0 80px rgba(99, 102, 241, 0.35);
-  }
+.animate-soft-float {
+  animation: softFloat 6s ease-in-out infinite;
 }
 
-.animate-aurora {
-  animation: aurora 12s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: gentleFloat 5s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-/* Shimmer Button and Border effects */
-.shimmer-button {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.25) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite;
-}
-
-.shimmer-border {
-  background: linear-gradient(
-    90deg,
-    rgba(34, 211, 238, 0.4) 0%,
-    rgba(168, 85, 247, 0.6) 50%,
-    rgba(34, 211, 238, 0.4) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 4s linear infinite;
-}
-
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(13, 18, 32, 0.65);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-panel-hover {
+/* Clean cards with a velvety feel */
+.clean-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.glass-panel-hover:hover {
-  transform: translateY(-6px);
-  background: rgba(18, 25, 46, 0.85);
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.25);
+
+.clean-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.12);
 }
 
-.text-gradient-gold {
-  background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #eab308 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Glass navigation */
+.glass-nav-clean {
+  background: rgba(250, 250, 251, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.text-gradient-aurora {
-  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 30%, #38bdf8 65%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.radial-mask {
-  mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+/* Dot pattern background */
+.dot-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

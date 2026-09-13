@@ -17,38 +17,36 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ contact }) =
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-      {/* Tooltip / Speech Bubble */}
+      {/* Speech bubble */}
       {showTooltip && (
-        <div className="mb-3 p-3.5 bg-[#0D1322]/95 backdrop-blur-xl border border-emerald-500/30 text-white rounded-2xl shadow-2xl max-w-[260px] animate-fade-in relative">
+        <div className="mb-3 p-3.5 bg-white text-zinc-800 rounded-2xl shadow-xl border border-zinc-200/80 max-w-[250px] relative animate-fade-in">
           <button
             onClick={() => setShowTooltip(false)}
-            className="absolute top-1.5 right-1.5 text-zinc-400 hover:text-white p-1"
-            aria-label="Fechar mensagem"
+            className="absolute top-1.5 right-1.5 text-zinc-400 hover:text-zinc-600 p-1"
+            aria-label="Fechar aviso"
           >
             <X className="w-3.5 h-3.5" />
           </button>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span className="text-xs font-bold text-emerald-400">Online agora</span>
+          <div className="flex items-center gap-1.5 mb-1 text-xs font-bold text-emerald-600">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Online agora</span>
           </div>
-          <p className="text-xs text-zinc-200 leading-snug">
-            Olá! Precisa de um orçamento para seu novo site? Fale conosco no WhatsApp.
+          <p className="text-xs text-zinc-600 leading-snug">
+            Oi! Quer saber quanto custa ou como fica o site para o seu tipo de negócio? Fale com a gente.
           </p>
-          <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-[#0D1322] border-r border-b border-emerald-500/30 transform rotate-45"></div>
+          <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white border-r border-b border-zinc-200 transform rotate-45"></div>
         </div>
       )}
 
-      {/* Floating Button with pulsing ring */}
+      {/* Button */}
       <a
         href={waLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Abrir WhatsApp oficial da StudioWeb"
-        className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-2xl shadow-emerald-500/40 hover:shadow-emerald-500/60 transition-all duration-300 transform hover:scale-110"
+        aria-label="Falar no WhatsApp"
+        className="relative flex items-center justify-center w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-600/30 hover:shadow-emerald-600/50 transition-all duration-300 transform hover:scale-105"
       >
-        {/* Pulsing ring animation */}
-        <span className="absolute inset-0 rounded-full bg-emerald-400 opacity-75 animate-ping -z-10" style={{ animationDuration: "3s" }}></span>
-
+        <span className="absolute inset-0 rounded-full bg-emerald-400 opacity-40 animate-ping -z-10" style={{ animationDuration: "3s" }}></span>
         <MessageCircle className="w-7 h-7 fill-white/20" />
       </a>
     </div>

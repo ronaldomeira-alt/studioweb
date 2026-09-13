@@ -2,7 +2,6 @@ import { getSiteContent } from "@/lib/content";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { MetricsBar } from "@/components/MetricsBar";
-import { EmotionalTransformation } from "@/components/EmotionalTransformation";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TechnicalComparison } from "@/components/TechnicalComparison";
 import { AdminDemoSection } from "@/components/AdminDemoSection";
@@ -13,50 +12,47 @@ import { CtaFinalSection } from "@/components/CtaFinalSection";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
-export const revalidate = 0; // Dynamic rendering so admin changes reflect immediately
+export const revalidate = 0; // Dynamic rendering
 
 export default async function HomePage() {
   const content = await getSiteContent();
 
   return (
-    <main className="min-h-screen bg-[#06080E] text-zinc-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Fixed Glassmorphic Navigation */}
+    <main className="min-h-screen bg-[#FAFAFB] text-zinc-900 flex flex-col selection:bg-blue-100 selection:text-blue-900">
+      {/* Fixed Clean Navigation */}
       <Navbar contact={content.contact} />
 
-      {/* Hero Section with Live Product Visuals & Emotional Hooks */}
+      {/* Hero Section: Clean, Minimalist & Welcoming */}
       <Hero hero={content.hero} contact={content.contact} />
 
-      {/* Social Proof & Emotional Metrics Bar */}
+      {/* Metrics Bar with Animated Counters */}
       <MetricsBar metrics={content.metrics} />
 
-      {/* The Emotional Contrast: Site Amador vs. Presença de Luxo */}
-      <EmotionalTransformation contact={content.contact} />
-
-      {/* Vitrine dos 3 Modelos de Alto Prestígio */}
+      {/* 3 Clear & Transparent Service Models */}
       <ServicesSection services={content.services} contact={content.contact} />
 
-      {/* Diferenciais Reais: Paz de Espírito, Autoridade e Fim da Dependência */}
+      {/* Why Choose StudioWeb: Peace of Mind & Simplicity */}
       <TechnicalComparison features={content.technicalFeatures} />
 
-      {/* Demonstração Acolhedora do Painel Próprio */}
+      {/* Interactive Admin Demo: Easy as WhatsApp */}
       <AdminDemoSection demo={content.adminDemo} contact={content.contact} />
 
-      {/* Histórias Reais de Clientes Transformados */}
+      {/* Clean Portfolio Cases */}
       <PortfolioCases cases={content.cases} />
 
-      {/* Depoimentos Emocionais com 5 Estrelas */}
+      {/* Client Testimonials */}
       <TestimonialsSection testimonials={content.testimonials} />
 
-      {/* Perguntas Frequentes & Eliminação de Medos (FAQ) */}
+      {/* Clear & Reassuring FAQ */}
       <FaqSection faqs={content.faqs} />
 
-      {/* Chamada Final Irresistível */}
+      {/* Warm Final Call-to-Action */}
       <CtaFinalSection contact={content.contact} />
 
-      {/* Rodapé Completo */}
+      {/* Clean Footer */}
       <Footer contact={content.contact} />
 
-      {/* Botão Flutuante do WhatsApp Oficial (83) 99952-0137 */}
+      {/* Floating WhatsApp Button */}
       <FloatingWhatsApp contact={content.contact} />
     </main>
   );

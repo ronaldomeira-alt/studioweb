@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ContactInfo } from "@/lib/types";
-import { Lock, Heart, Shield, Mail, Phone, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Lock, Heart } from "lucide-react";
 
 interface FooterProps {
   contact: ContactInfo;
@@ -9,124 +9,107 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ contact }) => {
   return (
-    <footer className="border-t border-white/10 bg-[#07090E] text-zinc-400 py-16 text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          {/* Col 1: Brand */}
-          <div className="space-y-4">
+    <footer className="bg-zinc-50 border-t border-zinc-200/80 text-zinc-600 py-14 text-sm">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+          {/* Col 1 */}
+          <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-600 p-[1.5px]">
-                <div className="w-full h-full bg-[#090A0F] rounded-[6px] flex items-center justify-center font-black text-cyan-400 text-sm">
-                  SW
-                </div>
+              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
+                SW
               </div>
-              <span className="text-xl font-black text-white">
-                Studio<span className="text-cyan-400">Web</span>
+              <span className="text-lg font-bold text-zinc-900">
+                Studio<span className="text-blue-600">Web</span>
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-zinc-400">
-              Desenvolvimento de sites de alta performance, landing pages magnéticas e
-              sistemas web sob medida com autonomia total para o cliente.
+            <p className="text-xs text-zinc-500 leading-relaxed">
+              Criação de sites profissionais com carinho, visual moderno e autonomia
+              total para você mesmo editar fotos e textos.
             </p>
-            <div className="text-xs text-emerald-400 flex items-center gap-1.5 font-mono">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>Sistemas 100% operacionais</span>
-            </div>
           </div>
 
-          {/* Col 2: Navigation */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+          {/* Col 2 */}
+          <div className="space-y-2.5 text-xs">
+            <span className="font-bold text-zinc-900 uppercase tracking-wider block mb-2">
               Navegação
-            </h4>
-            <ul className="space-y-2 text-xs">
+            </span>
+            <ul className="space-y-2">
               <li>
-                <a href="#servicos" className="hover:text-cyan-400 transition-colors">
-                  Serviços & Modelos
+                <a href="#modelos" className="hover:text-blue-600 transition-colors">
+                  Modelos & Preços
                 </a>
               </li>
               <li>
-                <a href="#diferenciais" className="hover:text-cyan-400 transition-colors">
-                  Diferenciais Técnicos
+                <a href="#como-funciona" className="hover:text-blue-600 transition-colors">
+                  Como Funciona
                 </a>
               </li>
               <li>
-                <a href="#painel" className="hover:text-cyan-400 transition-colors">
-                  Demonstração do Painel
+                <a href="#painel" className="hover:text-blue-600 transition-colors">
+                  Seu Painel
                 </a>
               </li>
               <li>
-                <a href="#cases" className="hover:text-cyan-400 transition-colors">
-                  Cases & Resultados
-                </a>
-              </li>
-              <li>
-                <a href="#depoimentos" className="hover:text-cyan-400 transition-colors">
+                <a href="#depoimentos" className="hover:text-blue-600 transition-colors">
                   Depoimentos
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-cyan-400 transition-colors">
-                  Perguntas Frequentes
+                <a href="#faq" className="hover:text-blue-600 transition-colors">
+                  Dúvidas Frequentes
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Contact */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              Atendimento Direto
-            </h4>
-            <ul className="space-y-2.5 text-xs">
+          {/* Col 3 */}
+          <div className="space-y-2.5 text-xs">
+            <span className="font-bold text-zinc-900 uppercase tracking-wider block mb-2">
+              Contato Direto
+            </span>
+            <ul className="space-y-2">
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
-                <span className="text-zinc-200">{contact.whatsappDisplay}</span>
+                <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="font-semibold text-zinc-800">
+                  {contact.whatsappDisplay}
+                </span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-blue-600" />
                 <span>{contact.email}</span>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-zinc-400 mt-0.5" />
                 <span>{contact.location}</span>
-              </li>
-              <li className="text-[11px] text-zinc-400 pt-1">
-                {contact.workingHours}
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Trust & Admin Link */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              Área Exclusiva
-            </h4>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Clientes StudioWeb têm acesso a um painel seguro para gerenciar seus dados
-              e conteúdos.
+          {/* Col 4 */}
+          <div className="space-y-3">
+            <span className="font-bold text-zinc-900 uppercase tracking-wider block text-xs">
+              Área do Cliente
+            </span>
+            <p className="text-xs text-zinc-500">
+              Já é nosso cliente? Acesse o painel para atualizar suas fotos e frases.
             </p>
             <Link
               href="/admin/login"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs text-zinc-300 hover:text-cyan-300 transition-all group"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 hover:text-blue-600 hover:border-blue-300 transition-all shadow-xs"
             >
-              <Lock className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
-              <span>Acessar Painel do Proprietário</span>
+              <Lock className="w-3.5 h-3.5 text-blue-600" />
+              <span>Acessar Painel (/admin)</span>
             </Link>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-4">
+        {/* Bottom bar */}
+        <div className="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-3">
           <div>
-            &copy; {new Date().getFullYear()} StudioWeb Tecnologia & Performance. Todos os direitos reservados.
+            &copy; {new Date().getFullYear()} StudioWeb. Todos os direitos reservados.
           </div>
-          <div className="flex items-center gap-4 text-zinc-400">
-            <span>Desenvolvido com Next.js 16 & Tailwind CSS</span>
-            <span>•</span>
-            <Link href="/admin/login" className="hover:text-cyan-400 transition-colors">
-              /admin
-            </Link>
+          <div className="flex items-center gap-2 text-zinc-400">
+            <span>Desenvolvido com carinho para você</span>
           </div>
         </div>
       </div>

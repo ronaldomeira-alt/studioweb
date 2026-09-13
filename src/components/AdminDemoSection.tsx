@@ -1,18 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { motion } from "framer-motion";
 import { AdminDemoContent, ContactInfo } from "@/lib/types";
-import { DynamicIcon } from "./DynamicIcon";
 import {
   Sparkles,
-  Sliders,
   CheckCircle2,
-  RefreshCw,
-  ArrowRight,
-  Shield,
-  Eye,
   Save,
+  Eye,
+  Sliders,
+  Smartphone,
+  Check,
 } from "lucide-react";
 
 interface AdminDemoSectionProps {
@@ -20,169 +18,142 @@ interface AdminDemoSectionProps {
   contact: ContactInfo;
 }
 
-export const AdminDemoSection: React.FC<AdminDemoSectionProps> = ({ demo, contact }) => {
-  const [sampleHeadline, setSampleHeadline] = useState("Seja a Escolha #1 no Seu Segmento");
-  const [samplePhone, setSamplePhone] = useState(contact.whatsappDisplay);
-  const [savedSuccess, setSavedSuccess] = useState(false);
+export const AdminDemoSection: React.FC<AdminDemoSectionProps> = ({
+  demo,
+  contact,
+}) => {
+  const [headline, setHeadline] = useState("Atendimento com Carinho e Qualidade");
+  const [phone, setPhone] = useState(contact.whatsappDisplay);
+  const [saved, setSaved] = useState(false);
 
-  const handleSimulateSave = (e: React.FormEvent) => {
+  const handleSimulate = (e: React.FormEvent) => {
     e.preventDefault();
-    setSavedSuccess(true);
-    setTimeout(() => {
-      setSavedSuccess(false);
-    }, 3000);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
   };
 
   return (
-    <section id="painel" className="py-24 md:py-32 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-cyan-600/10 via-indigo-600/10 to-violet-600/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <Sliders className="w-3.5 h-3.5" />
+    <section id="painel" className="py-20 md:py-28 bg-[#FAFAFB] border-t border-zinc-200/80">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
+          <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">
             {demo.badge}
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-zinc-900 tracking-tight">
             {demo.title}
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400">
+          <p className="text-sm sm:text-base text-zinc-600">
             {demo.subtitle}
           </p>
         </div>
 
-        {/* Interactive Simulation Container */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
-          {/* Left: Features points */}
-          <div className="lg:col-span-5 space-y-6">
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-cyan-400" />
-              Liberdade real para a sua empresa
+        {/* Interactive Simulator Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
+          {/* Left features list */}
+          <div className="lg:col-span-5 space-y-4">
+            <h3 className="text-xl font-bold text-zinc-900">
+              Você no controle, sem dor de cabeça:
             </h3>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              Você não precisa esperar dias ou pagar taxas extras a uma agência para
-              alterar uma promoção, trocar o telefone da recepção ou atualizar as fotos dos
-              seus produtos.
-            </p>
 
-            <div className="space-y-4 pt-2">
-              {demo.features.map((item, idx) => (
+            <div className="space-y-3 pt-1">
+              {demo.features.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-cyan-500/30 transition-all flex items-start gap-3.5"
+                  className="p-4 rounded-2xl bg-white border border-zinc-200/80 shadow-xs flex items-start gap-3"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
-                    <DynamicIcon name={item.iconName} className="w-4 h-4" />
+                  <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <Check className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">{item.title}</h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">{item.description}</p>
+                    <h4 className="text-sm font-bold text-zinc-900">{feat.title}</h4>
+                    <p className="text-xs text-zinc-500 mt-0.5">{feat.description}</p>
                   </div>
                 </div>
               ))}
             </div>
-
-            <div className="pt-2">
-              <Link
-                href="/admin/login"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
-              >
-                <span>Experimentar o painel real (/admin)</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
           </div>
 
-          {/* Right: Interactive Simulator */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#0C101C] border border-white/10 shadow-2xl shadow-cyan-950/40 overflow-hidden">
-              {/* Simulator Header */}
-              <div className="px-6 py-4 bg-[#080B14] border-b border-white/10 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500/70"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/70"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500/70"></div>
-                  <span className="text-xs font-mono text-zinc-400 ml-2">
-                    Demonstração Interativa do Painel
+          {/* Right: Live simulation box */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/80 shadow-xl shadow-zinc-300/20"
+          >
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-blue-600" />
+                Simulação: Teste Você Mesmo
+              </span>
+              <span className="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-medium">
+                Tempo Real
+              </span>
+            </div>
+
+            <form onSubmit={handleSimulate} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                  Frase de Boas-Vindas do Site
+                </label>
+                <input
+                  type="text"
+                  value={headline}
+                  onChange={(e) => setHeadline(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                  Telefone do WhatsApp de Atendimento
+                </label>
+                <input
+                  type="text"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors font-mono"
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-xs"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>Salvar Alteração</span>
+                </button>
+
+                {saved && (
+                  <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5 animate-fade-in">
+                    <CheckCircle2 className="w-4 h-4" />
+                    Atualizado no site em 0.1 segundo!
                   </span>
-                </div>
-                <span className="text-[11px] text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                  Teste Você Mesmo
-                </span>
+                )}
               </div>
+            </form>
 
-              {/* Simulator Form & Live Preview */}
-              <div className="p-6 space-y-6">
-                <form onSubmit={handleSimulateSave} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                      Frase de Destaque da Sua Empresa (Headline)
-                    </label>
-                    <input
-                      type="text"
-                      value={sampleHeadline}
-                      onChange={(e) => setSampleHeadline(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-400 transition-colors"
-                      placeholder="Digite um título..."
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                      Telefone do WhatsApp de Atendimento
-                    </label>
-                    <input
-                      type="text"
-                      value={samplePhone}
-                      onChange={(e) => setSamplePhone(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-emerald-400 font-mono text-sm focus:outline-none focus:border-emerald-400 transition-colors"
-                      placeholder="(00) 00000-0000"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/20 transition-all"
-                    >
-                      <Save className="w-4 h-4" />
-                      <span>Salvar Alteração</span>
-                    </button>
-
-                    {savedSuccess && (
-                      <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 animate-fade-in font-medium">
-                        <CheckCircle2 className="w-4 h-4" />
-                        Atualizado no site em 0.1 segundo!
-                      </span>
-                    )}
-                  </div>
-                </form>
-
-                {/* Simulated Live Preview Card */}
-                <div className="p-4 rounded-2xl bg-black/50 border border-cyan-500/30 space-y-3">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                    <span className="flex items-center gap-1.5 text-cyan-300 font-medium">
-                      <Eye className="w-3.5 h-3.5" />
-                      Pré-visualização do Site ao Vivo:
-                    </span>
-                    <span className="font-mono text-zinc-400">Tempo real</span>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-[#0B101D] to-[#0A0D15] border border-white/10 space-y-2">
-                    <div className="text-base sm:text-lg font-black text-white leading-snug">
-                      {sampleHeadline || "Sua Frase Aqui"}
-                    </div>
-                    <div className="flex items-center gap-2 text-xs text-emerald-400 font-mono">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <span>WhatsApp Ativo: {samplePhone || contact.whatsappDisplay}</span>
-                    </div>
-                  </div>
+            {/* Live Preview Box */}
+            <div className="mt-5 p-4 rounded-2xl bg-gradient-to-b from-blue-50/50 to-indigo-50/30 border border-blue-100 space-y-2">
+              <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                <span className="font-semibold text-blue-900 flex items-center gap-1">
+                  <Eye className="w-3.5 h-3.5" />
+                  Como o visitante vê no celular:
+                </span>
+                <span className="font-mono text-xs text-emerald-600 font-bold">Ao Vivo</span>
+              </div>
+              <div className="p-4 bg-white rounded-xl border border-zinc-100 shadow-xs space-y-1.5">
+                <div className="text-base sm:text-lg font-bold text-zinc-900 leading-snug">
+                  {headline || "Sua frase aqui"}
+                </div>
+                <div className="text-xs text-emerald-700 font-medium">
+                  WhatsApp: {phone || contact.whatsappDisplay}
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

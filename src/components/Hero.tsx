@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { HeroContent, ContactInfo } from "@/lib/types";
 import {
   Sparkles,
@@ -9,11 +10,10 @@ import {
   ArrowRight,
   ShieldCheck,
   Star,
-  Flame,
-  Layout,
-  SlidersHorizontal,
   CheckCircle2,
-  Crown,
+  Clock,
+  Laptop,
+  Smartphone,
 } from "lucide-react";
 
 interface HeroProps {
@@ -22,243 +22,150 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
-  const [activeTab, setActiveTab] = useState<"preview" | "admin">("preview");
+  const [deviceTab, setDeviceTab] = useState<"desktop" | "mobile">("desktop");
 
   const waLink = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     contact.defaultMessage
   )}`;
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-36 overflow-hidden bg-[#06080E]">
-      {/* Dynamic Aurora Ambient Lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-cyan-500/20 via-indigo-500/15 to-purple-600/20 rounded-full blur-[160px] pointer-events-none -z-10 animate-aurora"></div>
-      <div className="absolute top-1/3 right-5 w-[500px] h-[500px] bg-cyan-600/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
-      <div className="absolute top-1/2 left-5 w-[450px] h-[450px] bg-violet-600/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-[#FAFBFD] via-[#F4F6F8] to-[#FAFBFD]">
+      {/* Soft warm background gradients */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-blue-100/40 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+      <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-emerald-100/30 rounded-full blur-[100px] pointer-events-none -z-10"></div>
 
-      {/* Subtle Starry texture */}
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none -z-10 opacity-70"></div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        {/* Badge with motion */}
+        <motion.div
+          initial={{ opacity: 0, y: -15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs sm:text-sm font-semibold shadow-xs mb-6"
+        >
+          <Sparkles className="w-4 h-4 text-blue-600" />
+          <span>{hero.badge}</span>
+        </motion.div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-4xl mx-auto space-y-6">
-          
-          {/* Emotional Luxury Badge */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/[0.04] border border-cyan-500/30 text-cyan-200 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-xl relative group">
-            <span className="absolute inset-0 rounded-full shimmer-border opacity-30 group-hover:opacity-70 transition-opacity"></span>
-            <Crown className="w-4 h-4 text-amber-300 animate-pulse" />
-            <span className="relative z-10 font-semibold">{hero.badge}</span>
-          </div>
-
-          {/* Headline with Emotional Punch */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.12]">
-            {hero.titleLine1}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-cyan-300 to-violet-300">
-              {hero.titleHighlight}
-            </span>{" "}
+        {/* Minimalist Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+          className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 tracking-tight leading-[1.15]"
+        >
+          {hero.titleLine1}{" "}
+          <span className="text-blue-600 underline decoration-blue-200 decoration-wavy decoration-2">
+            {hero.titleHighlight}
+          </span>
+          <br className="hidden sm:block" />
+          <span className="text-zinc-700 text-3xl sm:text-4xl md:text-5xl block mt-2 font-bold">
             {hero.titleLine2}
-          </h1>
+          </span>
+        </motion.h1>
 
-          {/* Subtitle touching real business pain & desire */}
-          <p className="text-lg sm:text-xl text-zinc-300 font-normal leading-relaxed max-w-3xl mx-auto">
-            {hero.subtitle}
-          </p>
+        {/* Short Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+          className="mt-6 text-base sm:text-lg md:text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed"
+        >
+          {hero.subtitle}
+        </motion.p>
 
-          {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto relative group overflow-hidden inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full text-base font-bold text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-2xl shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <div className="absolute inset-0 shimmer-button opacity-30 group-hover:opacity-60 transition-opacity"></div>
-              <MessageCircle className="w-5 h-5 text-white fill-white/20 group-hover:scale-110 transition-transform relative z-10" />
-              <span className="relative z-10">{hero.ctaPrimaryText}</span>
-              <ArrowRight className="w-4 h-4 text-emerald-100 group-hover:translate-x-1.5 transition-transform relative z-10" />
-            </a>
+        {/* Action CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5"
+        >
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20 hover:shadow-emerald-600/35 transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            <MessageCircle className="w-5 h-5 fill-white/20" />
+            <span>{hero.ctaPrimaryText}</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
 
-            <a
-              href="#servicos"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-zinc-200 bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-cyan-400/40 transition-all duration-300 backdrop-blur-xl group"
-            >
-              <span>{hero.ctaSecondaryText}</span>
-              <Sparkles className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform" />
-            </a>
-          </div>
+          <a
+            href="#modelos"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-base font-semibold text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 shadow-xs hover:border-zinc-300 transition-all duration-300"
+          >
+            <span>{hero.ctaSecondaryText}</span>
+          </a>
+        </motion.div>
 
-          {/* Trust Stars and Proof */}
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-zinc-300">
-            <div className="flex items-center gap-1.5">
-              <div className="flex text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400" />
-                ))}
+        {/* Quick comfort indicators */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-600"
+        >
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            Sem mensalidades
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            Você mesmo edita fotos e textos
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            Suporte amigo no WhatsApp
+          </span>
+        </motion.div>
+
+        {/* Visual Showcase: Device Frame with Smooth Floating Feeling */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}
+          className="mt-12 relative max-w-4xl mx-auto"
+        >
+          <div className="bg-white rounded-3xl p-3 sm:p-4 border border-zinc-200/90 shadow-2xl shadow-zinc-400/20">
+            {/* Top Bar of the Mockup */}
+            <div className="flex items-center justify-between px-3 py-2 bg-zinc-50 rounded-2xl border border-zinc-100 mb-3 text-xs text-zinc-600">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+                <span className="ml-2 font-mono text-[11px] text-zinc-600 hidden sm:inline">
+                  https://suaempresa.com.br
+                </span>
               </div>
-              <span className="font-semibold text-white">5.0 de Avaliação Média</span>
+
+              <div className="flex items-center gap-2 font-medium text-zinc-600 text-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Seu site no ar com visual profissional</span>
+              </div>
             </div>
-            <span className="hidden sm:inline text-zinc-600">•</span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-              Garantia total de aprovação visual
-            </span>
-            <span className="hidden sm:inline text-zinc-600">•</span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              Você no controle com painel próprio
-            </span>
-          </div>
-        </div>
 
-        {/* Product Visual Mockup Showcase with Glowing Shimmer */}
-        <div className="mt-14 relative max-w-5xl mx-auto">
-          {/* Shimmer Border Wrap */}
-          <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-b from-cyan-400/50 via-indigo-500/30 to-violet-500/20 shadow-2xl shadow-cyan-950/60">
-            <div className="rounded-3xl bg-[#0B0F1C]/95 backdrop-blur-2xl overflow-hidden border border-white/10">
-              
-              {/* Browser window top bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-[#080B14] border-b border-white/10 text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-500/90 shadow-sm shadow-rose-500/50"></div>
-                  <div className="w-3 h-3 rounded-full bg-amber-500/90 shadow-sm shadow-amber-500/50"></div>
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/90 shadow-sm shadow-emerald-500/50"></div>
-                  <span className="ml-3 hidden sm:inline-block font-mono text-[11px] text-cyan-300 bg-cyan-950/40 px-3 py-0.5 rounded-full border border-cyan-500/30">
-                    🔒 https://suaempresa.com.br
-                  </span>
-                </div>
-
-                {/* Tabs switcher */}
-                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
-                  <button
-                    onClick={() => setActiveTab("preview")}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                      activeTab === "preview"
-                        ? "bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    <Layout className="w-3.5 h-3.5" />
-                    <span>Visão do Cliente</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab("admin")}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                      activeTab === "admin"
-                        ? "bg-indigo-600 text-white shadow-md"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    <SlidersHorizontal className="w-3.5 h-3.5" />
-                    <span>Seu Painel Fácil</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Window Content */}
-              <div className="relative min-h-[380px] sm:min-h-[460px] bg-gradient-to-br from-[#0A0E1A] via-[#0E1528] to-[#080B13] p-6 sm:p-10 flex flex-col justify-center">
-                {activeTab === "preview" ? (
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                    <div className="md:col-span-6 space-y-4">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-semibold border border-cyan-500/20">
-                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                        Design que Gera Desejo Imediato
-                      </div>
-                      <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                        A Presença Digital que Sua Marca Merece Ter
-                      </h3>
-                      <p className="text-sm text-zinc-300 leading-relaxed">
-                        Imagine seu cliente abrindo seu link e se deparando com uma plataforma
-                        impecável, elegante, fluida e com fotos deslumbrantes. Ele não busca mais
-                        ninguém: ele quer fechar com você.
-                      </p>
-                      <div className="flex flex-wrap items-center gap-3 pt-2">
-                        <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30 text-xs text-emerald-300 font-semibold">
-                          <Flame className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>Converte 3x mais</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-950/50 border border-cyan-500/30 text-xs text-cyan-300 font-semibold">
-                          <Crown className="w-3.5 h-3.5 text-cyan-400" />
-                          <span>Padrão Internacional</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="md:col-span-6 relative">
-                      <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
-                        <div className="relative w-full h-64 sm:h-76">
-                          <Image
-                            src={hero.heroMockupUrl}
-                            alt="Mockup StudioWeb"
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-700"
-                            priority
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#090A0F]/90 via-transparent to-transparent"></div>
-                          <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-black/75 backdrop-blur-xl border border-white/15 flex items-center justify-between">
-                            <span className="text-xs font-bold text-white">Experiência Imersiva em Celulares</span>
-                            <span className="text-xs text-emerald-400 font-semibold">WhatsApp Integrado</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="bg-[#0D1324] rounded-2xl border border-white/10 p-6 sm:p-8 space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                      <div className="flex items-center gap-2">
-                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-                        <span className="text-sm font-bold text-white">
-                          Seu Painel de Controle Sem Segredos
-                        </span>
-                      </div>
-                      <span className="text-xs text-cyan-400 font-mono">Autonomia 100%</span>
-                    </div>
-
-                    <p className="text-sm text-zinc-300 leading-relaxed">
-                      Altere títulos, promoções, preços de produtos, fotos e telefones de atendimento
-                      quando quiser, no seu computador ou no celular, sem esperar nem pagar nada a mais.
-                    </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
-                      <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 space-y-1">
-                        <span className="text-zinc-400 block font-semibold">1. Troque Frases</span>
-                        <span className="text-white">Digite a nova mensagem e salve na hora.</span>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 space-y-1">
-                        <span className="text-zinc-400 block font-semibold">2. Mude Fotos</span>
-                        <span className="text-white">Adicione seus novos trabalhos com preview.</span>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 space-y-1">
-                        <span className="text-zinc-400 block font-semibold">3. Atualize o WhatsApp</span>
-                        <span className="text-emerald-400 font-medium">Troque o atendente em 10s.</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
+            {/* Mockup Preview Image */}
+            <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden bg-zinc-100">
+              <Image
+                src={hero.heroMockupUrl}
+                alt="Exemplo de site limpo e moderno"
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white p-3 rounded-xl bg-black/40 backdrop-blur-md">
+                <span className="text-xs sm:text-sm font-semibold">
+                  Carregamento instantâneo no celular e computador
+                </span>
+                <span className="text-xs font-mono bg-white/20 px-2.5 py-1 rounded-full">
+                  100% Responsivo
+                </span>
               </div>
             </div>
           </div>
-
-          {/* Floating Metric Badge 1 (Left) */}
-          <div className="hidden sm:flex items-center gap-3.5 absolute -bottom-6 -left-6 bg-[#0E1528]/95 backdrop-blur-2xl border border-amber-500/40 px-5 py-4 rounded-2xl shadow-2xl shadow-amber-950/50 animate-float-slow">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300">
-              <Crown className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-lg font-black text-white">{hero.floatingCard1Metric}</div>
-              <div className="text-[11px] text-zinc-300">{hero.floatingCard1Label}</div>
-            </div>
-          </div>
-
-          {/* Floating Metric Badge 2 (Right) */}
-          <div className="hidden sm:flex items-center gap-3.5 absolute -top-6 -right-6 bg-[#0E1528]/95 backdrop-blur-2xl border border-cyan-500/40 px-5 py-4 rounded-2xl shadow-2xl shadow-cyan-950/50 animate-float-slow" style={{ animationDelay: "2s" }}>
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300">
-              <Flame className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-lg font-black text-white">{hero.floatingCard2Metric}</div>
-              <div className="text-[11px] text-zinc-300">{hero.floatingCard2Label}</div>
-            </div>
-          </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
