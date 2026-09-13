@@ -2,6 +2,7 @@ import { getSiteContent } from "@/lib/content";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { MetricsBar } from "@/components/MetricsBar";
+import { EmotionalTransformation } from "@/components/EmotionalTransformation";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TechnicalComparison } from "@/components/TechnicalComparison";
 import { AdminDemoSection } from "@/components/AdminDemoSection";
@@ -18,38 +19,41 @@ export default async function HomePage() {
   const content = await getSiteContent();
 
   return (
-    <main className="min-h-screen bg-[#090A0F] text-zinc-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+    <main className="min-h-screen bg-[#06080E] text-zinc-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
       {/* Fixed Glassmorphic Navigation */}
       <Navbar contact={content.contact} />
 
-      {/* Hero Section with Live Product Visuals */}
+      {/* Hero Section with Live Product Visuals & Emotional Hooks */}
       <Hero hero={content.hero} contact={content.contact} />
 
-      {/* Social Proof & Performance Metrics Bar */}
+      {/* Social Proof & Emotional Metrics Bar */}
       <MetricsBar metrics={content.metrics} />
 
-      {/* Vitrine dos 3 Serviços Principais */}
+      {/* The Emotional Contrast: Site Amador vs. Presença de Luxo */}
+      <EmotionalTransformation contact={content.contact} />
+
+      {/* Vitrine dos 3 Modelos de Alto Prestígio */}
       <ServicesSection services={content.services} contact={content.contact} />
 
-      {/* Diferenciais Técnicos: StudioWeb vs. Construtores Tradicionais */}
+      {/* Diferenciais Reais: Paz de Espírito, Autoridade e Fim da Dependência */}
       <TechnicalComparison features={content.technicalFeatures} />
 
-      {/* Seção Interativa de Demonstração do Painel */}
+      {/* Demonstração Acolhedora do Painel Próprio */}
       <AdminDemoSection demo={content.adminDemo} contact={content.contact} />
 
-      {/* Cases de Sucesso & Projetos */}
+      {/* Histórias Reais de Clientes Transformados */}
       <PortfolioCases cases={content.cases} />
 
-      {/* Depoimentos de Clientes com Avaliação 5 Estrelas */}
+      {/* Depoimentos Emocionais com 5 Estrelas */}
       <TestimonialsSection testimonials={content.testimonials} />
 
-      {/* Perguntas Frequentes (FAQ) */}
+      {/* Perguntas Frequentes & Eliminação de Medos (FAQ) */}
       <FaqSection faqs={content.faqs} />
 
-      {/* Chamada Final de Alta Conversão */}
+      {/* Chamada Final Irresistível */}
       <CtaFinalSection contact={content.contact} />
 
-      {/* Rodapé Completo com Link Discreto para /admin */}
+      {/* Rodapé Completo */}
       <Footer contact={content.contact} />
 
       {/* Botão Flutuante do WhatsApp Oficial (83) 99952-0137 */}
